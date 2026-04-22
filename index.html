@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>Portfolio - ณัฐวัตร แก้วไพศาล (โอ๊ต)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ฟอนต์ไทย -->
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-main: #05040a;
+            --bg-card: #151226;
+            --bg-soft: #1f1a33;
+            --purple: #b388ff;
+            --purple-soft: #caa8ff;
+            --text-main: #f3f3f8;
+            --text-soft: #b6b7c9;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: "Kanit", sans-serif;
+            background: radial-gradient(circle at top, #3b1d5f 0, #05040a 50%);
+            color: var(--text-main);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 32px 16px 48px;
+        }
+
+        /* ============ HEADER ============ */
+        .profile-header {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .profile-card {
+            background: linear-gradient(145deg, #1d1531, #100b1e);
+            border-radius: 24px;
+            padding: 20px;
+            box-shadow: 0 18px 40px rgba(4,0,32,0.85);
+        }
+
+        .avatar {
+            width: 100%;
+            aspect-ratio: 4/5;
+            border-radius: 18px;
+            border: 2px solid rgba(255,255,255,0.22);
+            overflow: hidden;
+            background: #0b0814;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .name-block { margin-top: 16px; }
+
+        .nickname {
+            font-size: 14px;
+            color: var(--purple-soft);
+            letter-spacing: 0.14em;
+        }
+
+        .fullname { font-size: 24px; font-weight: 700; }
+        .role { font-size: 14px; color: var(--text-soft); }
+
+        /* รูปเล็กด้านล่างโปรไฟล์ */
+        .extra-photos {
+            margin-top: 12px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .extra-photos .thumb {
+            aspect-ratio: 1/1;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.18);
+            background: #0b0814;
+        }
+
+        .extra-photos .thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .info-card {
+            background: var(--bg-card);
+            padding: 24px;
+            border-radius: 24px;
+            border: 1px solid rgba(204,173,255,0.25);
+        }
+
+        .tag-line {
+            color: var(--purple-soft);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+        }
+
+        .headline {
+            font-size: 22px;
+            font-weight: 700;
+            margin: 8px 0 18px;
+        }
+        .headline span { color: var(--purple); }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 20px;
+            margin-bottom: 18px;
+        }
+
+        .info-label { color: var(--text-soft); font-size: 14px; }
+        .info-value { font-size: 15px; }
+
+        .contact-title {
+            margin-top: 4px;
+            font-size: 13px;
+            color: var(--purple-soft);
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+        }
+
+        .contact-block { margin-top: 8px; }
+
+        .contact-item { margin-bottom: 8px; }
+        .contact-item span {
+            font-size: 13px;
+            color: var(--purple-soft);
+        }
+        .contact-item a {
+            color: var(--text-main);
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        /* ============ SECTIONS ============ */
+        .section {
+            margin-top: 32px;
+            padding: 22px 26px;
+            background: var(--bg-card);
+            border-radius: 20px;
+            border: 1px solid rgba(148,100,255,0.2);
+        }
+
+        .section-title {
+            font-size: 20px;
+            margin-bottom: 12px;
+            position: relative;
+            padding-left: 12px;
+        }
+
+        .section-title::before {
+            content: "";
+            position: absolute;
+            width: 4px; height: 18px;
+            background: linear-gradient(180deg,#f2d5ff,#9f6bff);
+            border-radius: 99px;
+            left: 0; top: 6px;
+        }
+
+        .section p {
+            font-size: 15px;
+            color: var(--text-soft);
+            line-height: 1.7;
+        }
+
+        /* ============ SKILLS ============ */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+            gap: 18px 28px;
+        }
+
+        .skill-name { font-size: 14px; }
+        .skill-percent { color: var(--purple-soft); }
+
+        .skill-bar {
+            width: 100%;
+            height: 8px;
+            background: #1a1330;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 4px;
+        }
+
+        .skill-level {
+            height: 100%;
+            background: linear-gradient(90deg,#d9b2ff,#9a6bff);
+        }
+
+        /* ============ PORTFOLIO ============ */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+            gap: 16px;
+        }
+
+        .work-card {
+            background: var(--bg-soft);
+            border-radius: 14px;
+            padding: 10px;
+            border: 1px solid rgba(138,95,222,0.5);
+        }
+
+        .work-thumb,
+        .video-wrapper {
+            width: 100%;
+            aspect-ratio: 16/9;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #0e0a19;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .work-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .video-wrapper video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .work-title { font-size: 14px; margin-top: 6px; }
+        .work-type { font-size: 12px; color: var(--purple-soft); }
+
+        /* ============ LIGHTBOX ============ */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox:target {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lightbox img,
+        .lightbox video {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 14px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+        }
+
+        .lightbox .close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 36px;
+            color: #ffffff;
+            text-decoration: none;
+            line-height: 1;
+        }
+
+
+        @media (max-width: 980px) {
+            .container { padding: 24px 14px 40px; }
+            .info-grid { grid-template-columns: 1fr; }
+            .portfolio-grid { grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); }
+        }
+
+        @media (max-width: 560px) {
+            .container { padding: 18px 12px 32px; }
+            .profile-card, .info-card, .section { padding: 18px; border-radius: 18px; }
+            .headline { font-size: 19px; }
+            .fullname { font-size: 21px; }
+            .info-value, .section p { font-size: 14px; }
+            .portfolio-grid { grid-template-columns: 1fr; }
+            .skills-grid { grid-template-columns: 1fr; }
+            .extra-photos { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width:780px) {
+            .profile-header { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ============ HEADER ============ -->
+    <div class="profile-header">
+
+        <div class="profile-card">
+            <div class="avatar">
+                <img src="pro1.jpg" alt="โปรไฟล์โอ๊ต">
+            </div>
+
+            <div class="name-block">
+                <div class="nickname">OAT • MULTIMEDIA STUDENT</div>
+                <div class="fullname">ณัฐวัตร แก้วไพศาล</div>
+                <div class="role">กราฟิกดีไซน์ / มัลติมีเดีย & เกม</div>
+            </div>
+
+            <!-- รูปเล็กเพิ่มเติมด้านล่าง -->
+            <div class="extra-photos">
+                <div class="thumb">
+                    <img src="pro.jpg" alt="รูปเพิ่มเติม 1">
+                </div>
+                <div class="thumb">
+                    <img src="pro13.jpg" alt="รูปเพิ่มเติม 2">
+                </div>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <div class="tag-line">PROFILE</div>
+            <div class="headline">
+                พัฒนาทักษะ <span>กราฟิก & เกม</span> สู่สายงานมัลติมีเดีย
+            </div>
+
+            <div class="info-grid">
+                <div>
+                    <div class="info-label">ชื่อ-สกุล</div>
+                    <div class="info-value">ณัฐวัตร แก้วไพศาล (โอ๊ต)</div>
+                </div>
+                <div>
+                    <div class="info-label">วันเกิด</div>
+                    <div class="info-value">17 พฤษภาคม 2547</div>
+                </div>
+                <div>
+                    <div class="info-label">อายุ</div>
+                    <div class="info-value">21 ปี</div>
+                </div>
+                <div>
+                    <div class="info-label">สัญชาติ</div>
+                    <div class="info-value">ไทย</div>
+                </div>
+                <div>
+                    <div class="info-label">คณะ-สาขา</div>
+                    <div class="info-value">เทคโนโลยีสารสนเทศ สาขาเทคโนโลยีมัลติมีเดีย</div>
+                </div>
+                <div>
+                    <div class="info-label">ชั้นปี</div>
+                    <div class="info-value">3</div>
+                </div>
+                <div>
+                    <div class="info-label">รหัสนักศึกษา</div>
+                    <div class="info-value">66403745</div>
+                </div>
+            </div>
+
+            <div class="contact-title">CONTACT</div>
+            <div class="contact-block">
+                <div class="contact-item">
+                    <span>Email</span><br>
+                    <a href="mailto:cw0994758918@gmail.com">cw0994758918@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <span>Facebook</span><br>
+                    <a href="https://facebook.com" target="_blank">Nattawat Keawpaisarn</a>
+                </div>
+                <div class="contact-item">
+                    <span>เบอร์โทร</span><br>
+                    099-019-3250
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section">
+        <h2 class="section-title">ABOUT ME</h2>
+        <p>
+            สวัสดีครับ ผมชื่นชอบด้านกราฟิกดีไซน์และเกม
+            สนใจต่อยอดความรู้ด้านมัลติมีเดีย เพื่อนำไปใช้ในงานสายเทคโนโลยีสร้างสรรค์
+            โปรแกรมที่ใช้หลัก ๆ คือ Adobe Photoshop, Illustrator, Premiere Pro, After Effects
+            และกำลังพัฒนาทักษะด้าน Animation 2D / 3D รวมถึง Unity สำหรับงานเกมและสื่ออินเทอร์แอคทีฟครับ
+        </p>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section">
+        <h2 class="section-title">SKILLS</h2>
+
+        <div class="skills-grid">
+            <div>
+                <div class="skill-name">Photoshop <span class="skill-percent">50%</span></div>
+                <div class="skill-bar"><div class="skill-level" style="width:50%"></div></div>
+            </div>
+            <div>
+                <div class="skill-name">Illustrator <span class="skill-percent">45%</span></div>
+                <div class="skill-bar"><div class="skill-level" style="width:45%"></div></div>
+            </div>
+            <div>
+                <div class="skill-name">Premiere Pro <span class="skill-percent">40%</span></div>
+                <div class="skill-bar"><div class="skill-level" style="width:40%"></div></div>
+            </div>
+            <div>
+                <div class="skill-name">After Effects <span class="skill-percent">35%</span></div>
+                <div class="skill-bar"><div class="skill-level" style="width:35%"></div></div>
+            </div>
+            <div>
+                <div class="skill-name">Animate <span class="skill-percent">30%</span></div>
+                <div class="skill-bar"><div class="skill-level" style="width:30%"></div></div>
+            </div>
+            <div>
+                <div class="skill-name">Unity <span class="skill-percent">25%</span></div>
+                <div class="skill-bar"><div class="skill-level" style="width:25%"></div></div>
+            </div>
+            <div>
+                <div class="skill-name">3D Animation <span class="skill-percent">20%</span></div>
+                <div class="skill-bar"><div class="skill-level" style="width:20%"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ PORTFOLIO ============ -->
+    <section class="section">
+        <h2 class="section-title">PORTFOLIO</h2>
+
+        <!-- ผลงาน -->
+        <h3 style="margin-bottom:8px; font-size:15px;">ผลงาน</h3>
+        <div class="portfolio-grid">
+
+            <!-- รูปผลงาน 1 -->
+            <article class="work-card">
+                <a href="#work1">
+                    <div class="work-thumb">
+                        <img src="a1.jpg" alt="ผลงาน 1">
+                    </div>
+                </a>
+                <div class="work-title">ผลงาน 1</div>
+                <div class="work-type">Adobe Illustrator</div>
+            </article>
+
+            <!-- รูปผลงาน 2 -->
+            <article class="work-card">
+                <a href="#work2">
+                    <div class="work-thumb">
+                        <img src="a2.jpg" alt="ผลงาน 2">
+                    </div>
+                </a>
+                <div class="work-title">ผลงาน 2</div>
+                <div class="work-type">3D Blender</div>
+            </article>
+
+            <!-- รูปผลงาน 3 -->
+            <article class="work-card">
+                <a href="#work3">
+                    <div class="work-thumb">
+                        <img src="a3.jpg" alt="ผลงาน 3">
+                    </div>
+                </a>
+                <div class="work-title">ผลงาน 3</div>
+                <div class="work-type">3D Maya</div>
+            </article>
+
+            <!-- รูปผลงาน 4 -->
+            <article class="work-card">
+                <a href="#work4">
+                    <div class="work-thumb">
+                        <img src="a4.jpg" alt="ผลงาน 4">
+                    </div>
+                </a>
+                <div class="work-title">ผลงาน 4</div>
+                <div class="work-type">Unity</div>
+            </article>
+
+            <!-- รูปผลงาน 5 -->
+            <article class="work-card">
+                <a href="#work5">
+                    <div class="work-thumb">
+                        <img src="a10.jpg" alt="ผลงาน 5">
+                    </div>
+                </a>
+                <div class="work-title">ผลงาน 5</div>
+                <div class="work-type">Adobe Illustrator</div>
+            </article>
+
+            <!-- รูปผลงาน 6 -->
+            <article class="work-card">
+                <a href="#work6">
+                    <div class="work-thumb">
+                        <img src="p1.jpg" alt="ผลงาน 6">
+                    </div>
+                </a>
+                <div class="work-title">ผลงาน 6</div>
+                <div class="work-type">Adobe Photoshop</div>
+            </article>
+
+            <!-- รูปผลงาน 7 -->
+            <article class="work-card">
+                <a href="#work7">
+                    <div class="work-thumb">
+                        <img src="a5.jpg" alt="ผลงาน 7">
+                    </div>
+                </a>
+                <div class="work-title">ผลงาน 7</div>
+                <div class="work-type">Premiere Pro</div>
+            </article>
+
+            <!-- รูปผลงาน 8 -->
+            <article class="work-card">
+                <a href="#work8">
+                    <div class="work-thumb">
+                        <img src="aa6.jpg" alt="ผลงาน 8">
+                    </div>
+                </a>
+                <div class="work-title">ผลงาน 8</div>
+                <div class="work-type">3D Blender</div>
+            </article>
+
+            <!-- รูปผลงาน 9 -->
+            <article class="work-card">
+                <a href="#work9">
+                    <div class="work-thumb">
+                        <img src="99.jpg" alt="ผลงาน 9">
+                    </div>
+                </a>
+                <div class="work-title">ผลงาน 9</div>
+                <div class="work-type">Adobe Photoshop</div>
+            </article>
+
+        </div>
+
+        <!-- กิจกรรม -->
+        <h3 style="margin:16px 0 8px; font-size:15px;">กิจกรรม</h3>
+        <div class="portfolio-grid">
+
+            <article class="work-card">
+                <a href="#act1">
+                    <div class="work-thumb">
+                        <img src="a6.jpg" alt="กิจกรรม 1">
+                    </div>
+                </a>
+                <div class="work-title">กิจกรรม 1</div>
+                <div class="work-type">Event</div>
+            </article>
+
+            <article class="work-card">
+                <a href="#act2">
+                    <div class="work-thumb">
+                        <img src="a9.jpg" alt="กิจกรรม 2">
+                    </div>
+                </a>
+                <div class="work-title">กิจกรรม 2</div>
+                <div class="work-type">Workshop</div>
+            </article>
+
+        </div>
+    </section>
+
+</div>
+
+<!-- ============ LIGHTBOX POPUPS ============ -->
+
+<!-- ผลงานรูป -->
+<div id="work1" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="a1.jpg" alt="ผลงาน 1">
+</div>
+
+<div id="work2" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="a2.jpg" alt="ผลงาน 2">
+</div>
+
+<div id="work3" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="a3.jpg" alt="ผลงาน 3">
+</div>
+
+<div id="work4" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="a4.jpg" alt="ผลงาน 4">
+</div>
+
+<div id="work5" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="a10.jpg" alt="ผลงาน 5">
+</div>
+
+<div id="work6" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="p1.jpg" alt="ผลงาน 6">
+</div>
+
+<div id="work7" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="a5.jpg" alt="ผลงาน 7">
+</div>
+
+<div id="work8" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="aa6.jpg" alt="ผลงาน 8">
+</div>
+
+<div id="work9" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="99.jpg" alt="ผลงาน 9">
+</div>
+
+<!-- กิจกรรม -->
+<div id="act1" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="a6.jpg" alt="กิจกรรม 1">
+</div>
+
+<div id="act2" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="a9.jpg" alt="กิจกรรม 2">
+</div>
+
+</body>
+</html>
